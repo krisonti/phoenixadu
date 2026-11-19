@@ -2,7 +2,94 @@
   publish = "."
   functions = "netlify/functions"
 
-# ADU re-engagement drip — runs daily at 9:00 AM Phoenix time (16:00 UTC; Arizona has no DST).
-# It only emails leads whose Monday "Drip Status" is Active and whose last email was 14+ days ago.
-[functions."re-engage"]
-  schedule = "0 16 * * *"
+# This site was retired in November 2026. Every page now forwards to its new home:
+#   ADU pages      -> sokodevelopmentaz.com/adus (the builder page)
+#   The two guides -> their copies on sokodesigns.com
+# The re-engagement email job moved to the sokodesigns.com site. Do NOT schedule it here again,
+# or leads would be emailed twice. The unsubscribe link and the old form handlers stay so that
+# nothing already sent out ever breaks.
+
+[[redirects]]
+  from = "/"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/adu"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/adu.html"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/adu-b"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/adu-b/*"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/soko_adu_investor"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/soko_adu_investor.html"
+  to = "https://sokodevelopmentaz.com/adus"
+  status = 301
+  force = true
+
+# The postcard landing page. The tag lets the new page mark these leads as Direct Mail.
+[[redirects]]
+  from = "/rental-income"
+  to = "https://sokodevelopmentaz.com/adus?utm_source=directmail"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rental-income.html"
+  to = "https://sokodevelopmentaz.com/adus?utm_source=directmail"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/adu-guide"
+  to = "https://www.sokodesigns.com/adu-guide"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/adu-guide/*"
+  to = "https://www.sokodesigns.com/adu-guide"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/investor-guide"
+  to = "https://www.sokodesigns.com/investor-guide"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/investor-guide/*"
+  to = "https://www.sokodesigns.com/investor-guide"
+  status = 301
+  force = true
